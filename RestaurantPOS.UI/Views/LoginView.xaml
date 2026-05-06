@@ -1,0 +1,224 @@
+<!--<UserControl x:Class="RestaurantPOS.UI.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:RestaurantPOS.UI.Converters"
+             Background="{StaticResource BgBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        --><!-- Left brand panel --><!--
+        <Border Grid.Column="0" Background="{StaticResource PrimaryBrush}">
+            <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="🍽" FontSize="92" Foreground="White"
+                               HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Restaurant POS"
+                               FontSize="40" FontWeight="Bold" Foreground="White"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Fast, modern point-of-sale for your restaurant"
+                               FontSize="15" Foreground="#FFE2EAF6"
+                               HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        --><!-- Right login form --><!--
+        <Grid Grid.Column="1" Background="{StaticResource BgBrush}">
+            <Border Style="{StaticResource Card}"
+                    Width="400" VerticalAlignment="Center" HorizontalAlignment="Center"
+                    Padding="32">
+                <StackPanel>
+                    <TextBlock Text="Welcome Back" Style="{StaticResource H1}"/>
+                    <TextBlock Text="Sign in to continue" Style="{StaticResource Muted}" Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Username" Margin="0,0,0,4" FontWeight="SemiBold"/>
+                    <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,16"/>
+
+                    <TextBlock Text="Password" Margin="0,0,0,4" FontWeight="SemiBold"/>
+                    <PasswordBox x:Name="PasswordBox" PasswordChanged="PasswordBox_OnPasswordChanged"
+                                 Margin="0,0,0,8"/>
+
+                    <TextBlock Text="{Binding ErrorMessage}"
+                               Foreground="{StaticResource DangerBrush}"
+                               TextWrapping="Wrap" Margin="0,4,0,12"
+                               Visibility="{Binding ErrorMessage,
+                                            Converter={x:Static conv:NullOrEmptyToVisibilityConverter.Instance}}"/>
+
+                    <Button Content="Sign In"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding LoginCommand}"
+                            IsDefault="True"
+                            Height="44"
+                            Margin="0,8,0,0"/>
+
+                    <Border Background="#FFF8FAFC" CornerRadius="6" Padding="12" Margin="0,20,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Default credentials" FontWeight="SemiBold" FontSize="13"/>
+                            <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0">
+                                Admin: admin / admin123
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource Muted}">
+                                Staff: staff / staff123
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>-->
+<UserControl x:Class="RestaurantPOS.UI.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:RestaurantPOS.UI.Converters"
+             Background="{StaticResource BgBrush}">
+
+    <UserControl.Resources>
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="50" ShadowDepth="0"
+                  Opacity="0.1" Color="#FF0F172A"/>
+    </UserControl.Resources>
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left brand panel (unchanged from your original or my earlier suggestion) -->
+        <Border Grid.Column="0" Background="{StaticResource PrimaryBrush}">
+            <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="🍽" FontSize="92" Foreground="White"
+                    HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Restaurant POS"
+                    FontSize="40" FontWeight="Bold" Foreground="White"
+                    HorizontalAlignment="Center"/>
+                    <TextBlock Text="Fast, modern point-of-sale for your restaurant"
+                    FontSize="15" Foreground="#FFE2EAF6"
+                    HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Right login form (fixed) -->
+        <Grid Grid.Column="1" Background="{StaticResource BgBrush}">
+            <Grid>
+                <!-- Subtle pattern -->
+                <Border Opacity="0.15">
+                    <Border.Background>
+                        <VisualBrush TileMode="Tile" Viewport="0,0,40,40" ViewportUnits="Absolute">
+                            <VisualBrush.Visual>
+                                <Grid Width="40" Height="40">
+                                    <Ellipse Width="6" Height="6" Fill="#FFE07B39" Opacity="0.5"
+                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                            </VisualBrush.Visual>
+                        </VisualBrush>
+                    </Border.Background>
+                </Border>
+
+                <!-- Login card -->
+                <Border VerticalAlignment="Center" HorizontalAlignment="Center"
+                        Width="420" Background="White"
+                        CornerRadius="18" Padding="0" Effect="{DynamicResource CardShadow}">
+                    <StackPanel Margin="40,48,40,48">
+                        <TextBlock Text="Welcome Back"
+                                   FontSize="32" FontWeight="Bold"
+                                   Foreground="#FF1E293B"
+                                   FontFamily="Segoe UI" Margin="0,0,0,8"/>
+                        <TextBlock Text="Sign in to manage your restaurant"
+                                   FontSize="14" Foreground="#FF64748B"
+                                   Margin="0,0,0,32" FontFamily="Segoe UI"/>
+
+                        <!-- Username -->
+                        <TextBlock Text="Username"
+                                   FontSize="13" FontWeight="SemiBold"
+                                   Foreground="#FF334155"
+                                   Margin="0,0,0,6"/>
+                        <Border CornerRadius="8"
+                                BorderBrush="#000000" BorderThickness="1"
+                                Background="#FFF8FAFC"
+                                Padding="8,0" Margin="0,0,0,20">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="👤" FontSize="16" Margin="8,0,10,0"
+                                           VerticalAlignment="Center"/>
+                                <TextBox Grid.Column="1"
+                                         Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                                         BorderThickness="0" Background="Transparent"
+                                         VerticalContentAlignment="Center"
+                                         FontSize="15" Foreground="#FF1E293B"
+                                         CaretBrush="#FFE07B39"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Password -->
+                        <TextBlock Text="Password"
+                                   FontSize="13" FontWeight="SemiBold"
+                                   Foreground="#FF334155"
+                                   Margin="0,0,0,6"/>
+                        <Border CornerRadius="8"
+                                BorderBrush="#000000" BorderThickness="1"
+                                Background="#FFF8FAFC"
+                                Padding="8,0" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="🔒" FontSize="16" Margin="8,0,10,0"
+                                           VerticalAlignment="Center"/>
+                                <PasswordBox Grid.Column="1"
+                                             x:Name="PasswordBox"
+                                             PasswordChanged="PasswordBox_OnPasswordChanged"
+                                             BorderThickness="0" Background="Transparent"
+                                             VerticalContentAlignment="Center"
+                                             FontSize="15" Foreground="#FF1E293B"
+                                             CaretBrush="#FFE07B39"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Error Message -->
+                        <TextBlock Text="{Binding ErrorMessage}"
+                                   Foreground="{StaticResource DangerBrush}"
+                                   TextWrapping="Wrap" Margin="0,0,0,16"
+                                   Visibility="{Binding ErrorMessage,
+                                        Converter={x:Static conv:NullOrEmptyToVisibilityConverter.Instance}}"
+                                   FontSize="13"/>
+
+                        <!-- Sign In Button -->
+                        <Button Content="Sign In"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding LoginCommand}"
+                                IsDefault="True"
+                                Height="48"
+                                Margin="0,8,0,0"/>
+
+                        <!-- Demo credentials -->
+                        <Border Background="#FFF1F5F9" CornerRadius="10" Padding="16" Margin="0,28,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Demo Credentials"
+                                           FontWeight="SemiBold" FontSize="14"
+                                           Foreground="#FF1E293B" Margin="0,0,0,6"/>
+                                <TextBlock Foreground="#FF64748B" FontSize="13" Margin="0,2,0,0">
+                                    Admin: admin / admin123
+                                </TextBlock>
+                                <TextBlock Foreground="#FF64748B" FontSize="13">
+                                    Staff: staff / staff123
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

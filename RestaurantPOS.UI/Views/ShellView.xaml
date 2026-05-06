@@ -1,0 +1,236 @@
+<!--<UserControl x:Class="RestaurantPOS.UI.Views.ShellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BgBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        --><!-- Sidebar --><!--
+        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                --><!-- Brand --><!--
+                <StackPanel Grid.Row="0" Margin="20,24,20,32">
+                    <TextBlock Text="🍽 Restaurant POS"
+                               Foreground="White"
+                               FontSize="18"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="{Binding DisplayName, StringFormat=Signed in as {0}}"
+                               Foreground="#FF94A3B8" FontSize="12" Margin="0,6,0,0"/>
+                    <TextBlock Text="{Binding CurrentUser.Role, StringFormat=Role: {0}}"
+                               Foreground="#FF94A3B8" FontSize="12"/>
+                </StackPanel>
+
+                --><!-- Nav --><!--
+                <StackPanel Grid.Row="1">
+                    <Button Content="🛒  POS"
+                            Style="{StaticResource SidebarButton}"
+                            Command="{Binding ShowPosCommand}"/>
+                    <Button Content="⚙  Admin Panel"
+                            Style="{StaticResource SidebarButton}"
+                            Command="{Binding ShowAdminCommand}"/>
+                </StackPanel>
+
+                --><!-- Logout --><!--
+                <Button Grid.Row="2"
+                        Content="↩  Logout"
+                        Style="{StaticResource SidebarButton}"
+                        Command="{Binding LogoutCommand}"
+                        Margin="0,0,0,12"/>
+            </Grid>
+        </Border>
+
+        --><!-- Main content --><!--
+        <ContentControl Grid.Column="1" Content="{Binding CurrentView}"/>
+    </Grid>
+</UserControl>-->
+
+
+<UserControl x:Class="RestaurantPOS.UI.Views.ShellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:RestaurantPOS.UI.Converters"
+             Background="{StaticResource BgBrush}">
+
+    <UserControl.Resources>
+        <!-- Drop shadow for the sidebar -->
+        <DropShadowEffect x:Key="CardShadow"
+                          BlurRadius="40"
+                          ShadowDepth="0"
+                          Opacity="0.08"
+                          Color="Black"/>
+
+        <!-- Standard WPF boolean-to-visibility converter -->
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <!-- Our custom initials converter (for the avatar) -->
+        <local:InitialsConverter x:Key="InitialsConverter"/>
+
+        <!-- Sidebar navigation button style -->
+        <Style x:Key="SidebarButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#FFCBD5E1"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                Padding="12,0">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FF334155"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FF1E293B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ==================== SIDEBAR ==================== -->
+        <Border Grid.Column="0"
+                CornerRadius="0,0,0,0"
+                Effect="{DynamicResource CardShadow}">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#FF1E293B" Offset="0"/>
+                    <GradientStop Color="#FF0F172A" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Brand + User Profile -->
+                <StackPanel Grid.Row="0" Margin="24,32,24,36">
+                    <!-- Logo & Name -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                        <TextBlock Text="🍽️" FontSize="28" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock Text="Restaurant POS"
+                                       Foreground="White"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       FontFamily="Segoe UI"/>
+                            <TextBlock Text="Management Suite"
+                                       Foreground="#FF94A3B8"
+                                       FontSize="12"
+                                       FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- User avatar + info -->
+                    <Border Background="#FF334155"
+                            CornerRadius="12"
+                            Padding="14">
+                        <StackPanel Orientation="Horizontal">
+                            <!-- Avatar circle -->
+                            <Border Width="42" Height="42"
+                                    CornerRadius="21"
+                                    Background="#FFE07B39"
+                                    Margin="0,0,14,0">
+                                <TextBlock Text="{Binding DisplayName, Converter={StaticResource InitialsConverter}}"
+                                           Foreground="White"
+                                           FontSize="18" FontWeight="Bold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="{Binding DisplayName}"
+                                           Foreground="White"
+                                           FontSize="14" FontWeight="SemiBold"
+                                           FontFamily="Segoe UI"/>
+                                <TextBlock Text="{Binding CurrentUser.Role, StringFormat=Role: {0}}"
+                                           Foreground="#FF94A3B8"
+                                           FontSize="12"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Navigation Links -->
+                <StackPanel Grid.Row="1" Margin="16,0">
+                    <!-- POS – always visible -->
+                    <Button Style="{StaticResource SidebarButton}"
+                            Command="{Binding ShowPosCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🛒" FontSize="16" Width="28"/>
+                            <TextBlock Text="Point of Sale"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Admin – visible only for admins -->
+                    <Button Style="{StaticResource SidebarButton}"
+                            Command="{Binding ShowAdminCommand}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚙" FontSize="16" Width="28"/>
+                            <TextBlock Text="Admin Panel"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Revenue Reports – visible only for admins -->
+                    <Button Style="{StaticResource SidebarButton}"
+                            Command="{Binding ShowRevenueCommand}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📊" FontSize="16" Width="28"/>
+                            <TextBlock Text="Revenue"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Logout -->
+                <Button Grid.Row="2"
+                        Style="{StaticResource SidebarButton}"
+                        Command="{Binding LogoutCommand}"
+                        Margin="16,0,16,16">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="↩" FontSize="16" Width="28"/>
+                        <TextBlock Text="Logout"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Border Grid.Column="1" Background="{StaticResource BgBrush}" Padding="0">
+            <ContentControl Content="{Binding CurrentView}"/>
+        </Border>
+    </Grid>
+</UserControl>
